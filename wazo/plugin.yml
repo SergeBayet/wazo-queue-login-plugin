@@ -1,7 +1,7 @@
 namespace: odoo
 name: queue-login
 description: Adds feature codes *55<queue_id> and *56<queue_id> to login/logout from a specific queue
-version: 0.0.1
+version: 0.0.2
 plugin_format_version: 0
 author: Serge Bayet
 homepage: https://github.com/SergeBayet/wazo-queue-login-plugin
