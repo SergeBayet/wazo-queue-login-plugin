@@ -1,0 +1,27 @@
+#!/bin/sh
+
+set -e
+
+case "$1" in
+    build)
+        ;;
+    package)
+        mkdir -p "${pkgdir}/etc/asterisk/extensions_extra.d"
+        cp etc/asterisk/extensions_extra.d/odoo-queue-login.conf \
+            "${pkgdir}/etc/asterisk/extensions_extra.d/"
+        ;;
+    install)
+        asterisk -rx "dialplan reload" || true
+        ;;
+    uninstall)
+        rm -f /etc/asterisk/extensions_extra.d/odoo-queue-login.conf
+        asterisk -rx "dialplan reload" || true
+        ;;
+    postrm)
+        ;;
+    *)
+        echo "Unknown action: $1" >&2
+        exit 1
+        ;;
+esac
+
